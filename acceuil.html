@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#f8f8f5" />
+
+    <title>Bible dans la Voie</title>
+
+    <!-- RECHERCHE BIBLIQUE -->
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main>
+      <!-- =================================
+             ONGLET BIBLE
+        ================================== -->
+
+      <section id="onglet-bible" class="onglet actif">
+        <!-- PAGE 1 : LES 66 LIVRES -->
+
+        <div id="page-livres" class="page-bible">
+          <header class="bible-entete">
+            <h1>BIBLE</h1>
+            <p>Louis Segond 1910</p>
+            <p>Fais retentir toute la vérité !</p>
+          </header>
+          <section id="recherche-biblique">
+            <h2>Rechercher dans la Bible</h2>
+
+            <input
+              type="text"
+              id="recherche"
+              placeholder="Fouiller un verset"
+            />
+
+            <button id="bouton-recherche">Fouiller</button>
+
+            <div id="resultats-recherche"></div>
+
+            <div class="livres-container">
+              <h2>Ancien Testament</h2>
+
+              <div id="liste-ancien" class="grille-livres"></div>
+
+              <h2>Nouveau Testament</h2>
+
+              <div id="liste-nouveau" class="grille-livres"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- =================================
+                 PAGE 2 : LES CHAPITRES
+            ================================== -->
+
+        <div id="page-chapitres" class="page-bible" hidden>
+          <header class="entete-chapitres">
+            <button id="retour-livres" class="bouton-retour">
+              ← Retour aux livres
+            </button>
+
+            <h1 id="titre-livre">Choisir un livre</h1>
+
+            <p>Choisis un chapitre</p>
+          </header>
+
+          <div id="liste-chapitres" class="grille-chapitres"></div>
+        </div>
+
+        <!-- =================================
+                 PAGE 3 : LECTURE DES VERSETS
+            ================================== -->
+
+        <div id="page-lecture" class="page-bible page-lecture" hidden>
+          <!-- Bouton en haut à droite -->
+
+          <button id="retour-chapitres" class="numero-chapitre">
+            Chapitre
+          </button>
+
+          <!-- Tous les versets du chapitre -->
+
+          <div id="versets" class="texte-versets"></div>
+        </div>
+      </section>
+
+      <!-- =================================
+             ONGLET RECUEIL DE CHANTS
+        ================================== -->
+
+      <section id="onglet-recueil" class="onglet">
+        <header class="entete-recueil">
+          <h1>Recueil de chants</h1>
+
+          <p>Chantons dans la Voie</p>
+        </header>
+
+        <div id="liste-chants"></div>
+
+        <div id="lecteur-chant"></div>
+
+        <!-- Affichage du PDF -->
+
+        <div id="lecteur-pdf">
+          <iframe
+            src="chants/Recueil des chants.pdf.pdf"
+            width="100%"
+            height="750"
+            style="border: none"
+            title="Recueil de chants"
+          >
+          </iframe>
+        </div>
+      </section>
+
+      <!-- =================================
+             ONGLET PARAMÈTRES
+        ================================== -->
+
+      <section id="onglet-parametres" class="onglet">
+        <header>
+          <h1>Paramètres</h1>
+          <p>Personnalise ton expérience biblique.</p>
+        </header>
+
+        <div class="parametres-contenu">
+          <h2>Profil</h2>
+          <label for="interrupteur"></label>
+          <label for="mode-sombre"> Mode sombre </label>
+
+          <input type="checkbox" id="mode-sombre" />
+          <span class="curseur"></span>
+          <br />
+          <button id="connexion">connexion</button>
+
+          <h3>Taille du texte</h3>
+
+          <button id="texte-plus">A+</button>
+
+          <button id="texte-moins">A-</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================
+         NAVIGATION PRINCIPALE EN BAS
+    ================================== -->
+
+    <nav id="navigation-principale">
+      <button class="bouton-navigation" data-onglet="onglet-recueil">
+        🎵
+        <span>Recueil</span>
+      </button>
+
+      <button class="bouton-navigation selectionne" data-onglet="onglet-bible">
+        📖
+        <span>Bible</span>
+      </button>
+
+      <button class="bouton-navigation" data-onglet="onglet-parametres">
+        ⚙️
+        <span>Paramètres</span>
+      </button>
+    </nav>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
